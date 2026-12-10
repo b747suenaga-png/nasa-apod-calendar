@@ -402,8 +402,9 @@ console.log("表示単語:", phrases.find(p => p.trim().length > 0 && text.index
   console.log("利用可能な日本語音声:",
     speechSynthesis.getVoices()
       .filter(v => v.lang.startsWith("ja"))
-      .map(v => v.name + " (" + v.lang + ")");
-	  .join("\n"));
+      .map(v => v.name + " (" + v.lang + ")")
+	  .join("\n")
+	);
 	utterance.rate =
 //	0.9
     1.0;
