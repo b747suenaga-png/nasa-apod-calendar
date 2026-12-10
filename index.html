@@ -396,8 +396,15 @@ console.log("表示単語:", phrases.find(p => p.trim().length > 0 && text.index
           &&
           v.lang === "ja-JP"
       );
-  utterance.rate =
-///	0.9
+	console.log("選択された日本語音声:",
+    utterance.voice ? utterance.voice.name : "見つかりません");
+
+  console.log("利用可能な日本語音声:",
+    speechSynthesis.getVoices()
+      .filter(v => v.lang.startsWith("ja"))
+      .map(v => v.name + " (" + v.lang + ")"));
+	utterance.rate =
+//	0.9
     1.0;
   utterance.pitch =
     1.0;
