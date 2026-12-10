@@ -181,7 +181,7 @@ main{
 <script>
 // alert("JavaScript開始");
 console.log("Javascript開始");
-const API_KEY = YOUR_API_KEY
+// const API_KEY = YOUR_API_KEY
 
 const APOD_API =
 "https://science.nasa.gov/wp-json/wp/v2/apod-basic";
@@ -719,9 +719,11 @@ async function getAPODMonth(startDate, endDate){
       	const from = formatDate(range[0]);
       	const to = formatDate(range[1]);
       	const url =
-        	`${APOD_API}?api_key=${API_KEY}` +
-        	`&date_from=${from}` +
-        	`&date_to=${to}`;
+			//`${APOD_API}?api_key=${API_KEY}` +
+        	`${APOD_API}?` +
+			// `&date_from=${from}` +
+        	`${APOD_API}?date_from=${from}` +
+			`&date_to=${to}`;
       	console.log("NASA分割取得:",range[0],"～",range[1]);
       	const res = await fetch(url);
       	if(!res.ok){
