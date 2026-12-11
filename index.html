@@ -398,7 +398,13 @@ console.log("表示単語:", phrases.find(p => p.trim().length > 0 && text.index
     return;
   	}
   	// 日本語
-  	const utterance = new SpeechSynthesisUtterance(text);
+  	utterance.onstart = function(){
+  		console.log(
+    	"実際の読み上げ開始時の音声:",
+    	utterance.voice ? utterance.voice.name : "未設定"
+  		);
+	};
+	const utterance = new SpeechSynthesisUtterance(text);
   	utterance.lang = "ja-JP";
   	utterance.voice = speechSynthesis
       .getVoices()
