@@ -249,7 +249,19 @@ async function translateText(dateKey){
     }
 }
 
-async function toggleLanguage(){
+speechSynthesis.onvoiceschanged = function() {
+  const voices = speechSynthesis.getVoices();
+
+  console.log("音声一覧の読み込み完了");
+
+  console.log(
+    voices
+      .filter(v => v.lang.startsWith("ja"))
+      .map(v => v.name + " (" + v.lang + ")")
+      .join("\n")
+  );
+};	
+  async function toggleLanguage(){
   window.speechSynthesis.cancel();
   if(!currentDateKey){
     return;
